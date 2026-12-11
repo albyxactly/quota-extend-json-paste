@@ -2,7 +2,6 @@
   "schema": {
     "type": "slideout",
     "controlId": "c232a15e-c2f1-4292-8d41-73aeb30e6d37",
-    "controlKey": "control_2248",
     "privileges": null,
     "styles": {
       "useComponentShadow": false,
@@ -83,10 +82,10 @@
       },
       {
         "name": "v_margin_edit_pct",
-        "boundToField": null
+        "boundToField": "applied_margin"
       }
     ],
-    "modalSize": "xl",
+    "modalSize": "lg",
     "hasHeader": true,
     "hasFooter": false,
     "modalHeaderMessage": "Advertiser Detail \u00b7 {{v_advertiser_id}}",
@@ -351,7 +350,7 @@
               },
               "internalName": "Edit Label",
               "events": [],
-              "controlData": "<p>Edit</p>",
+              "controlData": "<p><strong>Edit</strong></p>",
               "layoutSize": 100,
               "intl": false,
               "helpIconPosition": "alignLeft",
@@ -389,14 +388,32 @@
                   "errorHandlerArgs": []
                 },
                 {
-                  "name": "open_details",
+                  "name": "e_yqw_q4_prefill",
                   "eventSelection": "BIND_EVENT",
                   "id": "84c7eb08-abc4-4451-8a97-af8f27b4eb78",
                   "broadcastArgs": {
                     "validationXsql": ""
                   },
                   "handlers": [
-                    "refresh"
+                    "assignCurrentVariable"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_adv_edited",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "84c7eb08-abc4-4451-8a97-af8f27b4eb78",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "assignCurrentVariable"
                   ],
                   "handlerArgs": [
                     {}
@@ -414,7 +431,7 @@
                     "validationXsql": ""
                   },
                   "handlers": [
-                    "refresh"
+                    "assignCurrentVariable"
                   ],
                   "handlerArgs": [
                     {}
@@ -431,12 +448,12 @@
                   "boundToField": null
                 }
               ],
-              "labelText": "Q4 input",
-              "labelValue": "",
+              "labelText": "Q4 Source (Visibility | QTD)",
+              "labelValue": null,
               "defaultValue": "Visibility",
               "isMultiLine": false,
               "isDisabled": false,
-              "layoutSize": 33,
+              "layoutSize": 25,
               "useEnterBroadcast": false,
               "shouldRenderHidden": false,
               "allowClear": false,
@@ -480,7 +497,43 @@
                     "validationXsql": ""
                   },
                   "handlers": [
-                    "refresh"
+                    "assignCurrentVariable"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_margin_prefill",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "735da683-48a0-488f-9613-11e58a3f69a2",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "assignCurrentVariable"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_adv_edited",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "735da683-48a0-488f-9613-11e58a3f69a2",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "assignCurrentVariable"
                   ],
                   "handlerArgs": [
                     {}
@@ -498,7 +551,7 @@
                     "validationXsql": ""
                   },
                   "handlers": [
-                    "refresh"
+                    "assignCurrentVariable"
                   ],
                   "handlerArgs": [
                     {}
@@ -512,20 +565,20 @@
               "variables": [
                 {
                   "name": "v_margin_edit_pct",
-                  "boundToField": null
+                  "boundToField": "applied_margin"
                 }
               ],
-              "labelText": "Margin",
-              "labelValue": "",
-              "defaultValue": "",
+              "labelText": "Applied Margin (ratio)",
+              "labelValue": null,
+              "defaultValue": null,
               "isMultiLine": false,
               "isDisabled": false,
-              "layoutSize": 33,
+              "layoutSize": 25,
               "useEnterBroadcast": false,
               "shouldRenderHidden": false,
               "allowClear": false,
               "inputType": "number",
-              "placeholder": "e.g. 7.12"
+              "placeholder": "e.g. 0.1679"
             },
             "control_5": {
               "type": "workflowButton",
@@ -562,29 +615,27 @@
               "shouldRunSync": true
             },
             "control_6": {
-              "type": "multiVariableConfigurator",
-              "controlId": "adfd5069-01f6-4191-8966-951eb8f304da",
+              "type": "variableConfigurator",
+              "controlId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
               "privileges": null,
               "styles": {
                 "useComponentShadow": false,
                 "useGreyBackground": false,
                 "useInnerGreyBackground": false
               },
-              "internalName": "Adv Edit Prefill",
+              "internalName": "Adv Q4 Prefill Sync",
               "events": [
                 {
                   "name": "open_details",
                   "eventSelection": "BIND_EVENT",
-                  "id": "adfd5069-01f6-4191-8966-951eb8f304da",
+                  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
                   "broadcastArgs": {
                     "validationXsql": ""
                   },
                   "handlers": [
-                    "assignCurrentVariable",
                     "refresh"
                   ],
                   "handlerArgs": [
-                    {},
                     {}
                   ],
                   "preHandlers": [],
@@ -595,7 +646,7 @@
                 {
                   "name": "$onModalOpen",
                   "eventSelection": "BIND_EVENT",
-                  "id": "adfd5069-01f6-4191-8966-951eb8f304da",
+                  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
                   "broadcastArgs": {
                     "validationXsql": ""
                   },
@@ -613,7 +664,7 @@
                 {
                   "name": "e_yqw_adv_edited",
                   "eventSelection": "BIND_EVENT",
-                  "id": "adfd5069-01f6-4191-8966-951eb8f304da",
+                  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
                   "broadcastArgs": {
                     "validationXsql": ""
                   },
@@ -631,7 +682,7 @@
                 {
                   "name": "e_yqw_rule_changed",
                   "eventSelection": "BIND_EVENT",
-                  "id": "adfd5069-01f6-4191-8966-951eb8f304da",
+                  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
                   "broadcastArgs": {
                     "validationXsql": ""
                   },
@@ -645,6 +696,20 @@
                   "preHandlerArgs": [],
                   "errorHandlers": [],
                   "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_q4_prefill",
+                  "eventSelection": "CREATE_EVENT",
+                  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [],
+                  "handlerArgs": [],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
                 }
               ],
               "datasource": {
@@ -652,7 +717,8 @@
                 "type": "view",
                 "isReadOnly": true,
                 "schema": "$framework",
-                "seriesColors": {}
+                "seriesColors": {},
+                "customLabels": {}
               },
               "pagination": {
                 "currentPage": 1,
@@ -664,42 +730,161 @@
               "variables": [
                 {
                   "name": "v_advertiser_id",
-                  "boundToField": null,
-                  "dataType": "string"
+                  "boundToField": null
                 },
                 {
                   "name": "v_account",
-                  "boundToField": null,
-                  "dataType": "string"
+                  "boundToField": null
                 },
                 {
                   "name": "v_pg_threshold_pp",
-                  "boundToField": null,
-                  "dataType": "string"
+                  "boundToField": null
                 },
                 {
                   "name": "v_q4_edit_source",
-                  "boundToField": "q4_source",
-                  "dataType": "string"
+                  "boundToField": "q4_source"
+                }
+              ],
+              "usingMultiSelectVariableFormat": false,
+              "shouldRenderHidden": true,
+              "title": "",
+              "layoutSize": 100
+            },
+            "control_8": {
+              "type": "variableConfigurator",
+              "controlId": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+              "privileges": null,
+              "styles": {
+                "useComponentShadow": false,
+                "useGreyBackground": false,
+                "useInnerGreyBackground": false
+              },
+              "internalName": "Adv Margin Prefill Sync",
+              "events": [
+                {
+                  "name": "open_details",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "refresh"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "$onModalOpen",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "refresh"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_adv_edited",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "refresh"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_rule_changed",
+                  "eventSelection": "BIND_EVENT",
+                  "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [
+                    "refresh"
+                  ],
+                  "handlerArgs": [
+                    {}
+                  ],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                },
+                {
+                  "name": "e_yqw_margin_prefill",
+                  "eventSelection": "CREATE_EVENT",
+                  "id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+                  "broadcastArgs": {
+                    "validationXsql": ""
+                  },
+                  "handlers": [],
+                  "handlerArgs": [],
+                  "preHandlers": [],
+                  "preHandlerArgs": [],
+                  "errorHandlers": [],
+                  "errorHandlerArgs": []
+                }
+              ],
+              "datasource": {
+                "name": "q_yqw_adv_detail",
+                "type": "view",
+                "isReadOnly": true,
+                "schema": "$framework",
+                "seriesColors": {},
+                "customLabels": {}
+              },
+              "pagination": {
+                "currentPage": 1,
+                "totalItems": null,
+                "itemsPerPage": 200
+              },
+              "columns": [],
+              "whereClauseVariable": null,
+              "variables": [
+                {
+                  "name": "v_advertiser_id",
+                  "boundToField": null
+                },
+                {
+                  "name": "v_account",
+                  "boundToField": null
+                },
+                {
+                  "name": "v_pg_threshold_pp",
+                  "boundToField": null
                 },
                 {
                   "name": "v_margin_edit_pct",
-                  "boundToField": "applied_margin",
-                  "dataType": "decimal"
+                  "boundToField": "applied_margin"
                 }
               ],
-              "valueField": {
-                "dataType": null,
-                "name": null
-              },
               "usingMultiSelectVariableFormat": false,
-              "useManyToManyMapping": true,
-              "title": "Multi Variable Configurator",
-              "staticValue": "",
-              "useStaticValue": false,
-              "staticDataType": "STRING",
-              "staticVariableMappings": [],
-              "shouldRenderHidden": true
+              "shouldRenderHidden": true,
+              "title": "",
+              "layoutSize": 100
             }
           }
         }
